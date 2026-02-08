@@ -1,0 +1,315 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+CAUTION: Do not modify this file unless you know what you are doing.
+ Unexpected results may occur if the code is changed deliberately.
+-->
+<dbmodel pgmodeler-ver="1.1.0-beta1" use-changelog="false" last-position="0,35" last-zoom="0.7" max-obj-count="12"
+	 default-schema="public" default-owner="postgres"
+	 layers="Default layer"
+	 active-layers="0"
+	 layer-name-colors="#000000"
+	 layer-rect-colors="#b4b4b4"
+	 show-layer-names="false" show-layer-rects="false">
+<database name="new_database" is-template="false" allow-conns="true">
+</database>
+
+<schema name="public" layers="0" fill-color="#e1e1e1" name-color="#000000" sql-disabled="true">
+</schema>
+
+<table name="Fabrica" layers="0" collapse-mode="2" max-obj-count="8" z-value="0">
+	<schema name="public"/>
+	<role name="postgres"/>
+	<position x="1600" y="860"/>
+	<column name="Id_Fabrica" not-null="true">
+		<type name="serial" length="0"/>
+	</column>
+	<column name="Telefono">
+		<type name="integer" length="0"/>
+	</column>
+	<column name="Articulos_totales">
+		<type name="smallint" length="0"/>
+	</column>
+	<constraint name="Id_fabrica" type="pk-constr" table="public.&quot;Fabrica&quot;">
+		<columns names="Id_Fabrica" ref-type="src-columns"/>
+	</constraint>
+
+	<customidxs object-type="column">
+		<object name="CP_Direccion" index="6"/>
+		<object name="Calle_Direccion" index="3"/>
+		<object name="Ciudad_Direccion" index="5"/>
+		<object name="Numero_Direccion" index="4"/>
+	</customidxs>
+	<customidxs object-type="constraint">
+		<object name="Direccion_fk" index="1"/>
+		<object name="Fabrica_uq" index="2"/>
+	</customidxs></table>
+
+<table name="Articulo" layers="0" collapse-mode="2" max-obj-count="2" z-value="0">
+	<schema name="public"/>
+	<role name="postgres"/>
+	<position x="1620" y="220"/>
+	<column name="Id_articulo" not-null="true">
+		<type name="serial" length="0"/>
+	</column>
+	<column name="Descripcion">
+		<type name="varchar" length="64"/>
+	</column>
+	<constraint name="Id_articulo" type="pk-constr" table="public.&quot;Articulo&quot;">
+		<columns names="Id_articulo" ref-type="src-columns"/>
+	</constraint>
+</table>
+
+<table name="Almacena" layers="0" collapse-mode="2" max-obj-count="4" z-value="0">
+	<schema name="public"/>
+	<role name="postgres"/>
+	<position x="1600" y="500"/>
+	<column name="Existencias">
+		<type name="smallint" length="0"/>
+	</column>
+</table>
+
+<relationship name="Almacena_has_one_Fabrica" type="rel11" layers="0"
+	 src-col-pattern="{sc}_{st}"
+	 pk-pattern="{dt}_pk" uq-pattern="{dt}_uq"
+	 src-fk-pattern="{st}_fk"
+	 custom-color="#ffffff"
+	 src-table="public.&quot;Fabrica&quot;"
+	 dst-table="public.&quot;Almacena&quot;"
+	 src-required="true" dst-required="false">
+	<special-pk-cols indexes="0"/>
+</relationship>
+
+<relationship name="Articulo_has_many_Almacena" type="rel1n" layers="0"
+	 src-col-pattern="{sc}_{st}"
+	 pk-pattern="{dt}_pk" uq-pattern="{dt}_uq"
+	 src-fk-pattern="{st}_fk"
+	 custom-color="#ffffff"
+	 src-table="public.&quot;Articulo&quot;"
+	 dst-table="public.&quot;Almacena&quot;"
+	 src-required="true" dst-required="false">
+	<constraint name="Almacena_pk" type="pk-constr" alias="Almacena_pk" protected="true" table="public.&quot;Almacena&quot;">
+		</constraint>
+	<special-pk-cols indexes="0"/>
+</relationship>
+
+<table name="Pedidos" layers="0" collapse-mode="2" max-obj-count="7" z-value="0">
+	<schema name="public"/>
+	<role name="postgres"/>
+	<position x="700" y="200"/>
+	<column name="Id_pedido" not-null="true">
+		<type name="serial" length="0"/>
+	</column>
+	<column name="Fecha_registro" not-null="true">
+		<type name="date" length="0"/>
+	</column>
+	<column name="Fecha_entrega">
+		<type name="date" length="0"/>
+	</column>
+	<column name="Tiempo_entrega">
+		<type name="daterange" length="0"/>
+	</column>
+	<column name="Estado">
+		<type name="varchar" length="255"/>
+	</column>
+	<constraint name="Id_pedido" type="pk-constr" table="public.&quot;Pedidos&quot;">
+		<columns names="Id_pedido" ref-type="src-columns"/>
+	</constraint>
+</table>
+
+<table name="Incluye" layers="0" collapse-mode="2" max-obj-count="3" z-value="0">
+	<schema name="public"/>
+	<role name="postgres"/>
+	<position x="1200" y="220"/>
+	<column name="Cantidad">
+		<type name="smallint" length="0"/>
+	</column>
+
+	<customidxs object-type="column">
+		<object name="Id_articulo_Articulo" index="1"/>
+		<object name="Id_pedido_Pedidos" index="2"/>
+	</customidxs>
+	<customidxs object-type="constraint">
+		<object name="Articulo_fk" index="0"/>
+		<object name="Incluye_pk" index="1"/>
+		<object name="Pedidos_fk" index="2"/>
+	</customidxs></table>
+
+<relationship name="Articulo_has_many_Incluye" type="rel1n" layers="0"
+	 src-col-pattern="{sc}_{st}"
+	 pk-pattern="{dt}_pk" uq-pattern="{dt}_uq"
+	 src-fk-pattern="{st}_fk"
+	 custom-color="#ffffff"
+	 src-table="public.&quot;Articulo&quot;"
+	 dst-table="public.&quot;Incluye&quot;"
+	 src-required="true" dst-required="false">
+	<special-pk-cols indexes="0"/>
+</relationship>
+
+<relationship name="Pedidos_has_many_Incluye" type="rel1n" layers="0"
+	 src-col-pattern="{sc}_{st}"
+	 pk-pattern="{dt}_pk" uq-pattern="{dt}_uq"
+	 src-fk-pattern="{st}_fk"
+	 custom-color="#ffffff"
+	 src-table="public.&quot;Pedidos&quot;"
+	 dst-table="public.&quot;Incluye&quot;"
+	 src-required="false" dst-required="false">
+	<constraint name="Incluye_pk" type="pk-constr" alias="Incluye_pk" protected="true" table="public.&quot;Incluye&quot;">
+		</constraint>
+	<special-pk-cols indexes="0"/>
+</relationship>
+
+<table name="Pago" layers="0" collapse-mode="2" max-obj-count="6" z-value="0">
+	<schema name="public"/>
+	<role name="postgres"/>
+	<position x="660" y="640"/>
+	<column name="N_Pago" not-null="true">
+		<type name="serial" length="0"/>
+	</column>
+	<column name="Fecha_Pago">
+		<type name="date" length="0"/>
+	</column>
+	<column name="Cantidad">
+		<type name="smallint" length="0"/>
+	</column>
+	<column name="Estado">
+		<type name="varchar" length="64"/>
+	</column>
+</table>
+
+<relationship name="Asociado" type="rel1n" layers="0"
+	 src-col-pattern="{sc}_{st}"
+	 pk-pattern="{dt}_pk" uq-pattern="{dt}_uq"
+	 src-fk-pattern="{st}_fk"
+	 custom-color="#ffffff"
+	 src-table="public.&quot;Pedidos&quot;"
+	 dst-table="public.&quot;Pago&quot;"
+	 src-required="true" dst-required="false">
+	<label ref-type="name-label">
+		<position x="-5.02185" y="-7.65299"/>
+	</label>
+	<constraint name="Pago_pk" type="pk-constr" table="public.&quot;Pago&quot;">
+		<columns names="N_Pago" ref-type="src-columns"/>
+	</constraint>
+	<special-pk-cols indexes="0"/>
+</relationship>
+
+<table name="Cliente" layers="0" collapse-mode="2" max-obj-count="9" z-value="0">
+	<schema name="public"/>
+	<role name="postgres"/>
+	<position x="140" y="500"/>
+	<column name="Id_cliente">
+		<type name="serial" length="0"/>
+	</column>
+	<column name="Saldo">
+		<type name="smallint" length="0"/>
+	</column>
+	<column name="Fecha_registro" not-null="true">
+		<type name="date" length="0"/>
+	</column>
+	<column name="Antiguedad" not-null="true">
+		<type name="daterange" length="0"/>
+	</column>
+	<constraint name="Cliente_pk" type="pk-constr" table="public.&quot;Cliente&quot;">
+		<columns names="Id_cliente" ref-type="src-columns"/>
+	</constraint>
+</table>
+
+<relationship name="Realiza" type="rel1n" layers="0"
+	 src-col-pattern="{sc}_{st}"
+	 pk-pattern="{dt}_pk" uq-pattern="{dt}_uq"
+	 src-fk-pattern="{st}_fk"
+	 custom-color="#ffffff"
+	 src-table="public.&quot;Cliente&quot;"
+	 dst-table="public.&quot;Pedidos&quot;"
+	 src-required="true" dst-required="false"/>
+
+<table name="Estandar" layers="0" collapse-mode="2" max-obj-count="2" z-value="0">
+	<schema name="public"/>
+	<role name="postgres"/>
+	<position x="40" y="940"/>
+</table>
+
+<table name="Oro" layers="0" collapse-mode="2" max-obj-count="3" z-value="0">
+	<schema name="public"/>
+	<role name="postgres"/>
+	<position x="560" y="960"/>
+	<column name="Descuento" not-null="true">
+		<type name="smallint" length="0"/>
+	</column>
+	<column name="Nivel">
+		<type name="varchar" length="0"/>
+	</column>
+</table>
+
+<relationship name="Cliente_has_many_Estandar" type="rel1n" layers="0"
+	 src-col-pattern="{sc}_{st}"
+	 pk-pattern="{dt}_pk" uq-pattern="{dt}_uq"
+	 src-fk-pattern="{st}_fk"
+	 custom-color="#ffffff"
+	 src-table="public.&quot;Cliente&quot;"
+	 dst-table="public.&quot;Estandar&quot;"
+	 src-required="true" dst-required="false">
+	<special-pk-cols indexes="0"/>
+</relationship>
+
+<relationship name="Cliente_has_many_Oro" type="rel1n" layers="0"
+	 src-col-pattern="{sc}_{st}"
+	 pk-pattern="{dt}_pk" uq-pattern="{dt}_uq"
+	 src-fk-pattern="{st}_fk"
+	 custom-color="#ffffff"
+	 src-table="public.&quot;Cliente&quot;"
+	 dst-table="public.&quot;Oro&quot;"
+	 src-required="true" dst-required="false">
+	<special-pk-cols indexes="0"/>
+</relationship>
+
+<table name="Direccion" layers="0" collapse-mode="2" max-obj-count="7" z-value="0">
+	<schema name="public"/>
+	<role name="postgres"/>
+	<position x="180" y="60"/>
+	<column name="Calle" not-null="true">
+		<type name="varchar" length="255"/>
+	</column>
+	<column name="Numero" not-null="true">
+		<type name="smallint" length="0"/>
+	</column>
+	<column name="Portal">
+		<type name="smallint" length="0"/>
+	</column>
+	<column name="Piso">
+		<type name="smallint" length="0"/>
+	</column>
+	<column name="Ciudad" not-null="true">
+		<type name="varchar" length="255"/>
+	</column>
+	<column name="CP" not-null="true">
+		<type name="smallint" length="0"/>
+	</column>
+	<constraint name="Direccion_pk" type="pk-constr" table="public.&quot;Direccion&quot;">
+		<columns names="Calle,Numero,Ciudad,CP" ref-type="src-columns"/>
+	</constraint>
+</table>
+
+<relationship name="Direccion_has_one_Cliente" type="rel11" layers="0"
+	 src-col-pattern="{sc}_{st}"
+	 pk-pattern="{dt}_pk" uq-pattern="{dt}_uq"
+	 src-fk-pattern="{st}_fk"
+	 custom-color="#ffffff"
+	 src-table="public.&quot;Cliente&quot;"
+	 dst-table="public.&quot;Direccion&quot;"
+	 src-required="false" dst-required="true">
+	<label ref-type="name-label">
+		<position x="0" y="0"/>
+	</label>
+</relationship>
+
+<relationship name="Fabrica_has_one_Direccion" type="rel11" layers="0"
+	 src-col-pattern="{sc}_{st}"
+	 pk-pattern="{dt}_pk" uq-pattern="{dt}_uq"
+	 src-fk-pattern="{st}_fk"
+	 custom-color="#c4db31"
+	 src-table="public.&quot;Direccion&quot;"
+	 dst-table="public.&quot;Fabrica&quot;"
+	 src-required="true" dst-required="false"/>
+
+</dbmodel>

@@ -1,0 +1,231 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+CAUTION: Do not modify this file unless you know what you are doing.
+ Unexpected results may occur if the code is changed deliberately.
+-->
+<dbmodel pgmodeler-ver="1.1.0-beta1" use-changelog="false" last-position="145,0" last-zoom="0.85" max-obj-count="7"
+	 default-schema="public" default-owner="postgres"
+	 layers="Default layer"
+	 active-layers="0"
+	 layer-name-colors="#000000"
+	 layer-rect-colors="#b4b4b4"
+	 show-layer-names="false" show-layer-rects="false">
+<database name="new_database" is-template="false" allow-conns="true">
+</database>
+
+<schema name="public" layers="0" fill-color="#e1e1e1" name-color="#000000" sql-disabled="true">
+</schema>
+
+<table name="Empleado" layers="0" collapse-mode="2" max-obj-count="13" z-value="0">
+	<schema name="public"/>
+	<role name="postgres"/>
+	<position x="700" y="100"/>
+	<column name="Dni" not-null="true">
+		<type name="varchar" length="32"/>
+	</column>
+	<column name="Nombre">
+		<type name="varchar" length="64"/>
+	</column>
+	<column name="Apellido">
+		<type name="varchar" length="64"/>
+	</column>
+	<column name="Direccion">
+		<type name="varchar" length="255"/>
+	</column>
+	<column name="CP">
+		<type name="smallint" length="0"/>
+	</column>
+	<column name="Fecha_entrada">
+		<type name="date" length="0"/>
+	</column>
+	<column name="Antiguedad">
+		<type name="smallint" length="0"/>
+	</column>
+	<column name="Salario">
+		<type name="smallint" length="0"/>
+	</column>
+	<column name="dni_jefe" not-null="true">
+		<type name="varchar" length="255"/>
+	</column>
+	<constraint name="Dni" type="pk-constr" table="public.&quot;Empleado&quot;">
+		<columns names="Dni" ref-type="src-columns"/>
+	</constraint>
+</table>
+
+<table name="Departamento" layers="0" collapse-mode="2" max-obj-count="6" z-value="0">
+	<schema name="public"/>
+	<role name="postgres"/>
+	<position x="1500" y="180"/>
+	<column name="Cod_Departamento" not-null="true">
+		<type name="serial" length="0"/>
+	</column>
+	<column name="Nombre">
+		<type name="varchar" length="64"/>
+	</column>
+	<column name="Edificio">
+		<type name="smallint" length="0"/>
+	</column>
+	<column name="Planta">
+		<type name="smallint" length="0"/>
+	</column>
+	<column name="Presupuesto">
+		<type name="smallint" length="0"/>
+	</column>
+	<constraint name="Cod_departamento" type="pk-constr" table="public.&quot;Departamento&quot;">
+		<columns names="Cod_Departamento" ref-type="src-columns"/>
+	</constraint>
+</table>
+
+<table name="Proyecto" layers="0" collapse-mode="2" max-obj-count="9" z-value="0">
+	<schema name="public"/>
+	<role name="postgres"/>
+	<position x="1520" y="980"/>
+	<column name="Cod_proyecto" not-null="true">
+		<type name="serial" length="0"/>
+	</column>
+	<column name="Fecha_inicio" not-null="true">
+		<type name="date" length="0"/>
+	</column>
+	<column name="Fecha_final" not-null="true">
+		<type name="date" length="0"/>
+	</column>
+	<column name="Duracion">
+		<type name="date" length="0"/>
+	</column>
+	<column name="Retraso">
+		<type name="smallint" length="0"/>
+	</column>
+	<column name="Pais">
+		<type name="varchar" length="64"/>
+	</column>
+	<column name="Ciudad" not-null="true">
+		<type name="varchar" length="64"/>
+	</column>
+	<column name="Presupuesto" not-null="true">
+		<type name="smallint" length="0"/>
+	</column>
+	<constraint name="Cod_proyecto" type="pk-constr" table="public.&quot;Proyecto&quot;">
+		<columns names="Cod_proyecto" ref-type="src-columns"/>
+	</constraint>
+</table>
+
+<table name="Ejecuta" layers="0" collapse-mode="2" max-obj-count="4" z-value="0">
+	<schema name="public"/>
+	<role name="postgres"/>
+	<position x="1480" y="540"/>
+	<column name="Fecha_inicio">
+		<type name="date" length="0"/>
+	</column>
+	<column name="Fecha_final">
+		<type name="date" length="0"/>
+	</column>
+</table>
+
+<table name="Telefonos" layers="0" collapse-mode="2" max-obj-count="2" z-value="0">
+	<schema name="public"/>
+	<role name="postgres"/>
+	<position x="580" y="580"/>
+	<column name="Numero_telefono">
+		<type name="smallint" length="0"/>
+	</column>
+
+	<customidxs object-type="column">
+		<object name="Dni_Empleado" index="1"/>
+	</customidxs>
+	<customidxs object-type="constraint">
+		<object name="Empleado_fk" index="1"/>
+		<object name="Telefonos_pk" index="0"/>
+	</customidxs></table>
+
+<table name="Emails" layers="0" collapse-mode="2" max-obj-count="2" z-value="0">
+	<schema name="public"/>
+	<role name="postgres"/>
+	<position x="980" y="580"/>
+	<column name="Direccion_email">
+		<type name="varchar" length="255"/>
+	</column>
+</table>
+
+<relationship name="Departamento_has_many_Ejecuta" type="rel1n" layers="0"
+	 src-col-pattern="{sc}_{st}"
+	 pk-pattern="{dt}_pk" uq-pattern="{dt}_uq"
+	 src-fk-pattern="{st}_fk"
+	 custom-color="#ffffff"
+	 src-table="public.&quot;Departamento&quot;"
+	 dst-table="public.&quot;Ejecuta&quot;"
+	 src-required="true" dst-required="false">
+	<special-pk-cols indexes="0"/>
+</relationship>
+
+<relationship name="Proyecto_has_many_Ejecuta" type="rel1n" layers="0"
+	 src-col-pattern="{sc}_{st}"
+	 pk-pattern="{dt}_pk" uq-pattern="{dt}_uq"
+	 src-fk-pattern="{st}_fk"
+	 custom-color="#ffffff"
+	 src-table="public.&quot;Proyecto&quot;"
+	 dst-table="public.&quot;Ejecuta&quot;"
+	 src-required="false" dst-required="false">
+	<constraint name="Ejecuta_pk" type="pk-constr" alias="Ejecuta_pk" protected="true" table="public.&quot;Ejecuta&quot;">
+		</constraint>
+	<special-pk-cols indexes="0"/>
+</relationship>
+
+<relationship name="Empleado_has_many_Telefonos" type="rel1n" layers="0"
+	 src-col-pattern="{sc}_{st}"
+	 pk-pattern="{dt}_pk" uq-pattern="{dt}_uq"
+	 src-fk-pattern="{st}_fk"
+	 custom-color="#ffffff"
+	 src-table="public.&quot;Empleado&quot;"
+	 dst-table="public.&quot;Telefonos&quot;"
+	 src-required="true" dst-required="false">
+	<special-pk-cols indexes="0"/>
+</relationship>
+
+<relationship name="Empleado_has_many_Emails" type="rel1n" layers="0"
+	 src-col-pattern="{sc}_{st}"
+	 pk-pattern="{dt}_pk" uq-pattern="{dt}_uq"
+	 src-fk-pattern="{st}_fk"
+	 custom-color="#ffffff"
+	 src-table="public.&quot;Empleado&quot;"
+	 dst-table="public.&quot;Emails&quot;"
+	 src-required="true" dst-required="false">
+	<label ref-type="name-label">
+		<position x="0" y="0"/>
+	</label>
+	<special-pk-cols indexes="0"/>
+</relationship>
+
+<relationship name="Pertenece" type="rel1n" layers="0"
+	 src-col-pattern="{sc}_{st}"
+	 pk-pattern="{dt}_pk" uq-pattern="{dt}_uq"
+	 src-fk-pattern="{st}_fk"
+	 custom-color="#ffffff"
+	 src-table="public.&quot;Departamento&quot;"
+	 dst-table="public.&quot;Empleado&quot;"
+	 src-required="true" dst-required="false">
+	<column name="Fecha_entrada1">
+		<type name="date" length="0"/>
+	</column>
+</relationship>
+
+<constraint name="dni_jefe" type="fk-constr" comparison-type="MATCH SIMPLE"
+	 upd-action="NO ACTION" del-action="NO ACTION" ref-table="public.&quot;Empleado&quot;" table="public.&quot;Empleado&quot;">
+	<columns names="dni_jefe" ref-type="src-columns"/>
+	<columns names="dni_jefe" ref-type="dst-columns"/>
+</constraint>
+
+<relationship name="supervisa" type="relfk" layers="0"
+	 src-table="public.&quot;Empleado&quot;"
+	 dst-table="public.&quot;Empleado&quot;" reference-fk="dni_jefe"
+	 src-required="false" dst-required="true">
+	<line>
+		<position x="1153.64" y="223.775"/>
+	<position x="1153.64" y="67"/>
+	<position x="980.43" y="67"/>
+	</line>
+	<label ref-type="name-label">
+		<position x="0" y="0"/>
+	</label>
+</relationship>
+
+</dbmodel>

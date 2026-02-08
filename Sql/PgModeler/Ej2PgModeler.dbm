@@ -1,0 +1,203 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+CAUTION: Do not modify this file unless you know what you are doing.
+ Unexpected results may occur if the code is changed deliberately.
+-->
+<dbmodel pgmodeler-ver="1.1.0-beta1" use-changelog="false" last-position="0,88" last-zoom="0.85" max-obj-count="7"
+	 default-schema="public" default-owner="postgres"
+	 layers="Default layer"
+	 active-layers="0"
+	 layer-name-colors="#000000"
+	 layer-rect-colors="#b4b4b4"
+	 show-layer-names="false" show-layer-rects="false">
+<database name="new_database" is-template="false" allow-conns="true">
+</database>
+
+<schema name="public" layers="0" fill-color="#e1e1e1" name-color="#000000" sql-disabled="true">
+</schema>
+
+<table name="Facultad" layers="0" collapse-mode="2" max-obj-count="4" z-value="0">
+	<schema name="public"/>
+	<role name="postgres"/>
+	<position x="20" y="200"/>
+	<column name="Id_facultad" not-null="true">
+		<type name="serial" length="0"/>
+	</column>
+	<column name="Nombre" not-null="true">
+		<type name="varchar" length="255"/>
+	</column>
+	<column name="Direccion">
+		<type name="varchar" length="255"/>
+	</column>
+	<column name="Municipio" not-null="true">
+		<type name="varchar" length="64"/>
+	</column>
+	<constraint name="Id_facultad" type="pk-constr" table="public.&quot;Facultad&quot;">
+		<columns names="Id_facultad" ref-type="src-columns"/>
+	</constraint>
+</table>
+
+<table name="Grado" layers="0" collapse-mode="2" max-obj-count="6" z-value="0">
+	<schema name="public"/>
+	<role name="postgres"/>
+	<position x="460" y="180"/>
+	<column name="Cod_Grado" not-null="true">
+		<type name="serial" length="0"/>
+	</column>
+	<column name="Nombre">
+		<type name="varchar" length="255"/>
+	</column>
+	<column name="Creditos">
+		<type name="smallint" length="0"/>
+	</column>
+	<column name="Rama_Conocimiento">
+		<type name="varchar" length="255"/>
+	</column>
+	<constraint name="Grado_pk" type="pk-constr" table="public.&quot;Grado&quot;">
+		<columns names="Cod_Grado" ref-type="src-columns"/>
+	</constraint>
+
+	<customidxs object-type="column">
+		<object name="Id_facultad_Facultad" index="4"/>
+	</customidxs>
+	<customidxs object-type="constraint">
+		<object name="Facultad_fk" index="1"/>
+	</customidxs></table>
+
+<table name="Alumno" layers="0" collapse-mode="2" max-obj-count="8" z-value="0">
+	<schema name="public"/>
+	<role name="postgres"/>
+	<position x="1540" y="200"/>
+	<column name="Expediente" not-null="true">
+		<type name="serial" length="0"/>
+	</column>
+	<column name="Nombre">
+		<type name="varchar" length="64"/>
+	</column>
+	<column name="Apellidos">
+		<type name="varchar" length="255"/>
+	</column>
+	<column name="Direccion">
+		<type name="varchar" length="255"/>
+	</column>
+	<column name="Fecha_nacimiento">
+		<type name="date" length="0"/>
+	</column>
+	<constraint name="Alumno_pk" type="pk-constr" table="public.&quot;Alumno&quot;">
+		<columns names="Expediente" ref-type="src-columns"/>
+	</constraint>
+</table>
+
+<table name="Habitacion" layers="0" collapse-mode="2" max-obj-count="4" z-value="0">
+	<schema name="public"/>
+	<role name="postgres"/>
+	<position x="1500" y="720"/>
+	<column name="N_habitacion" not-null="true">
+		<type name="serial" length="0"/>
+	</column>
+	<column name="Planta" not-null="true">
+		<type name="smallint" length="0"/>
+	</column>
+	<column name="Telefono">
+		<type name="integer" length="0"/>
+	</column>
+	<constraint name="Habitacion_pk" type="pk-constr" table="public.&quot;Habitacion&quot;">
+		<columns names="N_habitacion" ref-type="src-columns"/>
+	</constraint>
+
+	<customidxs object-type="column">
+		<object name="Id_Residencia_Residencia" index="3"/>
+	</customidxs>
+	<customidxs object-type="constraint">
+		<object name="Residencia_fk" index="1"/>
+	</customidxs></table>
+
+<table name="Residencia" layers="0" collapse-mode="2" max-obj-count="6" z-value="0">
+	<schema name="public"/>
+	<role name="postgres"/>
+	<position x="940" y="700"/>
+	<column name="Id_Residencia" not-null="true">
+		<type name="serial" length="0"/>
+	</column>
+	<column name="Direccion" not-null="true">
+		<type name="varchar" length="255"/>
+	</column>
+	<column name="CP">
+		<type name="integer" length="0"/>
+	</column>
+	<column name="Telefono">
+		<type name="integer" length="0"/>
+	</column>
+	<column name="Email">
+		<type name="varchar" length="255"/>
+	</column>
+	<constraint name="Residencia_pk" type="pk-constr" table="public.&quot;Residencia&quot;">
+		<columns names="Id_Residencia" ref-type="src-columns"/>
+	</constraint>
+</table>
+
+<relationship name="Oferta" type="rel1n" layers="0"
+	 src-col-pattern="{sc}_{st}"
+	 pk-pattern="{dt}_pk" uq-pattern="{dt}_uq"
+	 src-fk-pattern="{st}_fk"
+	 custom-color="#ffffff"
+	 src-table="public.&quot;Facultad&quot;"
+	 dst-table="public.&quot;Grado&quot;"
+	 src-required="true" dst-required="false"/>
+
+<table name="Matricula" layers="0" collapse-mode="2" max-obj-count="3" z-value="0">
+	<schema name="public"/>
+	<role name="postgres"/>
+	<position x="1020" y="200"/>
+</table>
+
+<relationship name="Grado_has_many_Matricula" type="rel1n" layers="0"
+	 src-col-pattern="{sc}_{st}"
+	 pk-pattern="{dt}_pk" uq-pattern="{dt}_uq"
+	 src-fk-pattern="{st}_fk"
+	 custom-color="#ffffff"
+	 src-table="public.&quot;Grado&quot;"
+	 dst-table="public.&quot;Matricula&quot;"
+	 src-required="true" dst-required="false">
+	<special-pk-cols indexes="0"/>
+</relationship>
+
+<relationship name="Alumno_has_many_Matricula" type="rel1n" layers="0"
+	 src-col-pattern="{sc}_{st}"
+	 pk-pattern="{dt}_pk" uq-pattern="{dt}_uq"
+	 src-fk-pattern="{st}_fk"
+	 custom-color="#ffffff"
+	 src-table="public.&quot;Alumno&quot;"
+	 dst-table="public.&quot;Matricula&quot;"
+	 src-required="false" dst-required="false">
+	<constraint name="Matricula_pk" type="pk-constr" alias="Matricula_pk" protected="true" table="public.&quot;Matricula&quot;">
+		</constraint>
+	<special-pk-cols indexes="0"/>
+</relationship>
+
+<relationship name="Posee" type="rel1n" layers="0"
+	 src-col-pattern="{sc}_{st}"
+	 pk-pattern="{dt}_pk" uq-pattern="{dt}_uq"
+	 src-fk-pattern="{st}_fk"
+	 custom-color="#ffffff"
+	 src-table="public.&quot;Residencia&quot;"
+	 dst-table="public.&quot;Habitacion&quot;"
+	 src-required="true" dst-required="false"/>
+
+<relationship name="Asignacion" type="rel1n" layers="0"
+	 src-col-pattern="{sc}_{st}"
+	 pk-pattern="{dt}_pk" uq-pattern="{dt}_uq"
+	 src-fk-pattern="{st}_fk"
+	 custom-color="#35e7b3"
+	 src-table="public.&quot;Habitacion&quot;"
+	 dst-table="public.&quot;Alumno&quot;"
+	 src-required="true" dst-required="false">
+	<label ref-type="name-label">
+		<position x="2.07653" y="7.44701"/>
+	</label>
+	<column name="Fecha_asignacion">
+		<type name="date" length="0"/>
+	</column>
+</relationship>
+
+</dbmodel>
